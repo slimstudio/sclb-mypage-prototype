@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>マイページ登録｜Slim Cloud Link</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="brand" href="#"><span class="brand-name">Slim Cloud Link</span><span class="brand-sub">SLIM NETWORK</span></a>
+    <!-- 意図的にナビゲーションなし：このページから売り場へ行く線を持たない -->
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>ご利用開始のお手続き
+  </h1>
+  <p class="page-lead">マイページ登録（所要時間：約3分）<br>データ残量の確認・チャージ・サポートに必要です。</p>
+
+  <div class="steps">
+    <div class="step is-active"><div class="step-no">1</div><div class="step-label">端末情報の<br>入力</div></div>
+    <div class="step"><div class="step-no">2</div><div class="step-label">アカウント<br>登録</div></div>
+    <div class="step"><div class="step-no">3</div><div class="step-label">登録完了</div></div>
+  </div>
+
+  <form id="regForm" action="done.html" method="get">
+    <div class="card">
+      <h2 class="sec-title"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="1.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>1. 端末情報の入力</h2>
+      <div class="field">
+        <label>端末シリアル番号<span class="req">必須</span></label>
+        <input type="text" placeholder="例：SCL-XXXXXXXXXX" inputmode="latin">
+        <p class="hint">シリアル番号の記載場所は、同梱のご利用ガイドをご覧ください。</p>
+      </div>
+      <div class="ph">【図解プレースホルダー】<br>箱側面ラベルのシリアル位置を示す図<br>（ご利用ガイドと同じ図版を使用）</div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>2. アカウント登録</h2>
+      <div class="field">
+        <label>メールアドレス<span class="req">必須</span></label>
+        <input type="email" placeholder="例：taro@example.com">
+      </div>
+      <div class="field">
+        <label>パスワード<span class="req">必須</span></label>
+        <input type="password" placeholder="8文字以上の半角英数字">
+      </div>
+      <div class="field">
+        <label>お名前（法人の場合は会社名）<span class="req">必須</span></label>
+        <input type="text" placeholder="例：山田 太郎／株式会社◯◯">
+      </div>
+      <p class="temp-note">【仮】取得する項目は最小限で設計。追加が必要な項目（住所・電話番号など）は要確認。</p>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2.5h9l4 4V21.5H6z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>3. 規約の確認と同意</h2>
+      <p class="hint" style="margin-bottom:12px">各規約を開いて、<strong>最後までお読みいただくと</strong>同意にチェックできます。</p>
+
+      <div class="doc-list">
+        <div class="doc-item" data-doc="terms">
+          <span class="doc-name"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2.5h9l4 4V21.5H6z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>利用規約</span>
+          <span class="doc-status">未読</span>
+        </div>
+        <div class="doc-item" data-doc="important">
+          <span class="doc-name"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><line x1="12" y1="10" x2="12" y2="14.5"/><circle cx="12" cy="17.2" r="0.4"/></svg>重要事項説明</span>
+          <span class="doc-status">未読</span>
+        </div>
+        <div class="doc-item" data-doc="privacy">
+          <span class="doc-name"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7a4 4 0 018 0v3.5"/></svg>プライバシーポリシー</span>
+          <span class="doc-status">未読</span>
+        </div>
+      </div>
+
+      <div class="agree">
+        <input type="checkbox" id="agree">
+        <label for="agree">上記3つの規約すべてに同意します<span class="temp">文面は仮・未作成</span></label>
+      </div>
+      <div class="agree-warn" id="agreeWarn"></div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">同意して登録する</button>
+  </form>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-support">
+    <div class="lead">お困りのときは</div>
+    <div class="tel">0120-36-2499</div>
+    <div class="hours">受付時間：平日 10:00〜18:00【仮】</div>
+  </div>
+  <div class="site-foot-inner">
+    <a href="#">特定商取引法に基づく表記</a><a href="#">プライバシーポリシー</a>
+    <p>© Slim Network Co.,Ltd.【仮表記】</p>
+  </div>
+</footer>
+
+<!-- 規約モーダル -->
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <div class="modal-head" id="modalTitle">規約</div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <div class="modal-scroll-hint" id="scrollHint">▼ 最後までスクロールしてお読みください</div>
+      <button class="btn btn-outline" type="button" id="modalClose" style="padding:13px">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DOCS = {
+    terms:     {title:"利用規約【仮】", read:false},
+    important: {title:"重要事項説明【仮】", read:false},
+    privacy:   {title:"プライバシーポリシー【仮】", read:false}
+  };
+  // 仮の本文（スクロールが発生する程度の分量）
+  function dummyBody(title){
+    var html = "<p><strong>" + title + "</strong>（この文面は骨組み用の仮テキストです。正式文面は法務確認後に差し替えます）</p>";
+    for (var i = 1; i <= 12; i++) {
+      html += "<h4>第" + i + "条（仮見出し）</h4>"
+            + "<p>本条は仮の条文です。サービスの利用条件、データチャージの取り扱い、有効期限、返金の可否、"
+            + "禁止事項、免責事項、個人情報の取り扱いなどが、この位置に正式な文章として入ります。"
+            + "最終的な文面は弁護士確認を経て確定します。</p>";
+    }
+    html += "<p><strong>― 以上 ―</strong></p>";
+    return html;
+  }
+
+  var back = document.getElementById("modalBack");
+  var body = document.getElementById("modalBody");
+  var titleEl = document.getElementById("modalTitle");
+  var hint = document.getElementById("scrollHint");
+  var closeBtn = document.getElementById("modalClose");
+  var agree = document.getElementById("agree");
+  var warn = document.getElementById("agreeWarn");
+  var current = null;
+
+  document.querySelectorAll(".doc-item").forEach(function(item){
+    item.addEventListener("click", function(){
+      current = item.dataset.doc;
+      titleEl.textContent = DOCS[current].title;
+      body.innerHTML = dummyBody(DOCS[current].title);
+      hint.textContent = "▼ 最後までスクロールしてお読みください";
+      hint.classList.remove("is-done");
+      back.classList.add("open");
+      body.scrollTop = 0;
+    });
+  });
+
+  body.addEventListener("scroll", function(){
+    if (!current) return;
+    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 8) {
+      if (!DOCS[current].read) {
+        DOCS[current].read = true;
+        var item = document.querySelector('.doc-item[data-doc="' + current + '"]');
+        item.classList.add("is-read");
+        item.querySelector(".doc-status").textContent = "読了 ✓";
+      }
+      hint.textContent = "✓ 最後までお読みいただきました";
+      hint.classList.add("is-done");
+    }
+  });
+
+  closeBtn.addEventListener("click", function(){ back.classList.remove("open"); current = null; });
+  back.addEventListener("click", function(e){ if (e.target === back) { back.classList.remove("open"); current = null; } });
+
+  function unreadNames(){
+    var names = {terms:"利用規約", important:"重要事項説明", privacy:"プライバシーポリシー"};
+    return Object.keys(DOCS).filter(function(k){ return !DOCS[k].read; }).map(function(k){ return names[k]; });
+  }
+
+  agree.addEventListener("click", function(e){
+    var un = unreadNames();
+    if (un.length > 0) {
+      e.preventDefault();
+      warn.textContent = "同意の前に、次の規約を最後までご確認ください：" + un.join("・");
+      warn.classList.remove("show"); void warn.offsetWidth; warn.classList.add("show");
+    } else {
+      warn.classList.remove("show");
+    }
+  });
+
+  document.getElementById("regForm").addEventListener("submit", function(e){
+    if (!agree.checked) {
+      e.preventDefault();
+      var un = unreadNames();
+      warn.textContent = un.length > 0
+        ? "同意の前に、次の規約を最後までご確認ください：" + un.join("・")
+        : "規約への同意チェックを入れてください。";
+      warn.classList.remove("show"); void warn.offsetWidth; warn.classList.add("show");
+      warn.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+})();
+</script>
+
+<script src="assets/preview.js" defer></script>
+</body>
+</html>

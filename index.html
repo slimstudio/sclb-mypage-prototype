@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>導線マップ（確認用）｜Slim Cloud Link プロトタイプ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="brand" href="index.html"><span class="brand-name">Slim Cloud Link</span><span class="brand-sub">PROTOTYPE</span></a>
+    <span class="head-link">社内確認用</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">導線マップ</h1>
+  <p class="page-lead">Amazonで買ったお客様が、どう流れてチャージに至るか。<br>各カードをタップすると実際の画面が開きます。金額・文言・期限は<strong>すべて仮</strong>（右下のスイッチで表示切替）。</p>
+
+  <div class="route">
+
+    <div class="route-node is-static">
+      <p class="rn-label">START</p>
+      <p class="rn-name">Amazonでドングルを購入</p>
+      <p class="rn-desc">初回100GBチャージ済みで届く。挿すだけで使える（開通手続き不要）。<br>商品ページには「マイページ登録のご案内は同梱ガイド参照」の旨を記載予定。</p>
+    </div>
+
+    <div class="route-arrow">▼<small>同梱の「ご利用ガイド 兼 保証書」（冊子）内のQRコード<br>※価格・購入誘導は一切書かない＝Amazon規約対策</small></div>
+
+    <a class="route-node" href="register.html">
+      <p class="rn-label">QRの飛び先</p>
+      <p class="rn-name">① マイページ登録ページ</p>
+      <p class="rn-desc">シリアル入力→アカウント登録→規約3点の読了ゲート。<br><strong>価格・販促要素ゼロ</strong>（Amazonのテスト購入で見られるのはこのページ）。</p>
+    </a>
+
+    <div class="route-arrow">▼</div>
+
+    <a class="route-node" href="done.html">
+      <p class="rn-label">登録完了</p>
+      <p class="rn-name">② 登録完了ページ</p>
+      <p class="rn-desc">ここから先は「当社の契約者」の世界。チャージ機能の案内をここで初めて出す。</p>
+    </a>
+
+    <div class="route-arrow">▼</div>
+
+    <a class="route-node" href="mypage.html">
+      <p class="rn-label">ホーム</p>
+      <p class="rn-name">③ マイページ（残量ダッシュボード）</p>
+      <p class="rn-desc">残量の円グラフ→「ギガをチャージする」の1動線。端末情報・購入履歴・サポートもここ。</p>
+    </a>
+
+    <div class="route-arrow">▼</div>
+
+    <a class="route-node" href="charge.html">
+      <p class="rn-label">購入</p>
+      <p class="rn-name">④ チャージ選択</p>
+      <p class="rn-desc">GBパックを選ぶ→Stripeの決済画面へ（カード情報は当社サーバーを通さない）。</p>
+    </a>
+
+    <div class="route-arrow">▼</div>
+
+    <a class="route-node" href="charge-done.html">
+      <p class="rn-label">完了</p>
+      <p class="rn-name">⑤ チャージ完了</p>
+      <p class="rn-desc">反映時間・有効期限・領収書の案内→マイページへ戻る。</p>
+    </a>
+
+    <div class="route-branch">
+      <p style="font-size:13px;color:var(--text-sub);padding:0 0 12px 16px;font-family:var(--gothic)">
+        ▼ 別導線（自社サイト・検索など。<strong>QRからは直結させない</strong>）
+      </p>
+      <a class="route-node" href="lp.html" style="margin-left:16px">
+        <p class="rn-label">販促LP</p>
+        <p class="rn-name">⓪ チャージのしくみLP</p>
+        <p class="rn-desc">マイページ誘導に特化した紹介ページ。料金・仕組み・FAQ→ログイン/新規登録へ。</p>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="temp-note" style="max-width:640px;margin:32px auto 0">
+    このページは社内確認用の入口です（本番には存在しません）。<br>
+    決定待ちの箇所＝各画面の黄色い【仮】マーク。右下のスイッチでON/OFFできます。
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <p>Slim Cloud Link マイページ・プロトタイプ（社内確認用）</p>
+  </div>
+</footer>
+
+<script src="assets/preview.js" defer></script>
+</body>
+</html>
